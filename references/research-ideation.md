@@ -25,6 +25,11 @@ say the research would be stronger with real data.
 1. **Outlier scan**: find videos in the niche that dramatically over-performed their
    channel's baseline (views ≫ subscriber count). Outliers reveal proven demand.
    Ask: what promise did the packaging make? Can we make a stronger or fresher version?
+   Without paid tools, `yt-dlp --flat-playlist --print "%(view_count)s|%(title)s"`
+   on a channel's videos page lists every upload with its views, so a channel's
+   baseline and its outliers take one command (`post-production.md`, "Acquire").
+   Pulling an outlier's auto-captions (`--skip-download --write-auto-subs`) shows
+   how its hook and structure work; study the structure, never copy the script.
 2. **Format gap**: what formats exist in the niche (listicle, challenge, documentary,
    tutorial, reaction, vlog, essay)? A proven topic × an underused format is a classic
    opportunity.

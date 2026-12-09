@@ -46,7 +46,8 @@ if grep -qE '\.git/|\.gitignore|evals/|scripts/|__pycache__' <<<"$LISTING"; then
   echo "ERROR: bundle contains excluded files" >&2
   exit 1
 fi
-for f in LICENSE tools/script_timing.py tools/metadata_lint.py tools/humanizer_lint.py tools/keyword_ideas.py; do
+for f in LICENSE tools/script_timing.py tools/metadata_lint.py tools/humanizer_lint.py tools/keyword_ideas.py \
+         tools/transcript_io.py tools/clip_finder.py tools/caption_lint.py tools/media_check.py tools/drop_finder.py; do
   grep -q "$NAME/$f" <<<"$LISTING" || { echo "ERROR: bundle missing $f" >&2; exit 1; }
 done
 echo "Verified: no repo internals, evals or build scripts in bundle; tools present"

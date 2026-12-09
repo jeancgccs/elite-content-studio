@@ -144,3 +144,9 @@ Hand-off package from the skill: the approved title + thumbnail pair, the
 script in `assets/script-template.md` format (VO lines + VISUAL lines), the
 claim ledger, the asset log or prompt pack, and the SEO package. The pipeline
 renders, a human watches, and the post-publish numbers come back for Phase 9.
+
+When the render layer is open-source and local (Whisper, FFmpeg, HyperFrames,
+Remotion), `post-production.md` has the tested commands, the companion skills
+worth installing, and the checks to run on the output: `tools/caption_lint.py`
+on the captions and `tools/media_check.py` on the final file, before the
+human watch-through.

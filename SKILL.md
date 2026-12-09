@@ -1,18 +1,18 @@
 ---
 name: elite-content-studio
 description: >-
-  Full-service content studio for creators: YouTube strategy, video ideation, titles,
-  thumbnails, hooks, complete scripts, production direction, editing plans, SEO metadata,
-  publishing packages, cross-platform promotion, and post-publish analytics. Use whenever
-  the user mentions making a video, YouTube, Shorts, TikTok, Reels, podcasts, livestreams,
-  faceless or automated channels, content calendars, channel growth, retention, CTR,
-  thumbnails, titles, hooks, scripts, fact-checking a script, repurposing, social captions,
-  hashtags, video SEO, or analyzing why a video under- or over-performed — even for one
-  small piece ("give me title ideas"), since every piece should be built with the full
-  packaging-retention-promotion system in mind. Also use it when a creator sounds stuck or
-  discouraged ("my channel is dead", "nobody watches my videos", "should I quit") or wants
-  an existing video, script, or thumbnail reviewed — it has a channel-audit triage and
-  critique workflow for exactly that.
+  Full-service content studio for creators: YouTube strategy, ideation, titles,
+  thumbnails, hooks, scripts, production direction, editing plans and execution, SEO
+  metadata, publishing packages, cross-platform promotion, and post-publish analytics.
+  Use whenever the user mentions making a video, YouTube, Shorts, TikTok, Reels,
+  podcasts, livestreams, faceless or automated channels, content calendars, channel
+  growth, retention, CTR, thumbnails, titles, hooks, scripts, fact-checking, repurposing,
+  captions or subtitles, cutting clips from a long video, editing raw footage, checking
+  an export before upload, social captions, hashtags, video SEO, or why a video under-
+  or over-performed — even for one small piece ("give me title ideas"). Also use it when
+  a creator sounds stuck or discouraged ("my channel is dead", "should I quit") or wants
+  a video, script, or thumbnail reviewed — it has channel-audit triage and a critique
+  workflow for exactly that.
 ---
 
 # Elite Content Studio
@@ -100,8 +100,12 @@ output (if they can't run, say so instead of claiming compliance):
 | `tools/metadata_lint.py` | Title length + keyword position, keyword in the first ~150 description chars, chapter validity (0:00 first, ≥3, ascending, ≥10s each), 500-char tag budget, hashtag count, humanizer | Every SEO package |
 | `tools/humanizer_lint.py` | AI-tell terms, hedging stacks, negative-parallelism budget | Scripts, captions, bios, promo copy |
 | `tools/keyword_ideas.py` | YouTube autocomplete expansions of a seed (demand evidence, not volume) | Research, search-intent titles |
+| `tools/clip_finder.py` | Transcript → non-overlapping short-form windows on sentence boundaries; flags openings that need context, unfinished endings, filler, dead air; prints frame-accurate cut commands | Long → short repurposing (then score with the clip rubric) |
+| `tools/drop_finder.py` | Music mix → breakdown→drop moments from short-term loudness, cut windows that start before the drop, crop or blur 9:16 commands (needs ffmpeg) | Shorts from DJ mixes, ambient sets, instrumentals |
+| `tools/caption_lint.py` | Builds SRT/VTT from word timestamps (long-form or word-pop); checks reading speed, line length, lines per cue, duration, overlaps | Every caption file |
+| `tools/media_check.py` | Rendered file vs platform: shape, resolution, codec, pixel format, fps/VFR, HDR, faststart, duration limits, LUFS and true peak, silent audio (needs ffmpeg) | Every export before upload |
 
-All are standard-library Python 3. Pass/fail lines with tips, never a single score:
+All are standard-library Python 3 (`media_check.py` and `drop_finder.py` also call ffmpeg/ffprobe). Pass/fail lines with tips, never a single score:
 a score hides which rule failed and invites gaming.
 
 ## Entry points — match the creator's situation
@@ -134,6 +138,13 @@ a score hides which rule failed and invites gaming.
    review) → read `references/faceless-automation.md`: human checkpoints, the
    template test against mass-produced-content demonetization, fact-grounding,
    the visual sourcing and licensing ladder, and pacing for narration over visuals.
+8. **Files to process** (raw footage to cut, a long video to clip into Shorts,
+   captions to make, an export to check, or a question about Whisper, FFmpeg,
+   yt-dlp, Remotion, HyperFrames) → read `references/post-production.md`. When
+   a shell is available, execute with the tested commands and bundled tools
+   and report measured numbers; recommend a companion skill from its table
+   when the job needs a full render pipeline. Strategy, packaging, and the
+   approval gates (selection, preview, final watch-through) stay with this skill.
 
 ## The 9-phase studio workflow
 
@@ -151,7 +162,7 @@ Each phase has a dedicated reference file — read it when executing that phase.
 | 3. Packaging | 10 titles, 3–5 thumbnail concepts, hooks, curiosity gaps — built as title+thumbnail pairs | `references/packaging.md` |
 | 4. Scriptwriting | Complete production-ready script with retention architecture, visual direction, and a claim ledger for factual content | `references/scriptwriting.md` |
 | 5. Production | Shot-by-shot direction: camera, lighting, audio, location, wardrobe, b-roll list | `references/production.md` |
-| 6. Editing | Edit plan: cuts, pacing, captions, graphics, sound design, music timing, retention edits | `references/editing.md` |
+| 6. Editing | Edit plan: take selection, cuts, pacing, captions, graphics and motion timing, SFX levels, music timing, retention edits (execution: `post-production.md`) | `references/editing.md` |
 | 7. Publishing | Full SEO + metadata package, chapters, sources and credits, end screens, upload checklist | `references/publishing-seo.md` |
 | 8. Promotion | Platform-native repurposing and promotion package across all channels | `references/promotion-repurposing.md` |
 | 9. Analysis | Post-publish diagnosis and next-video strategy from the creator's analytics | `references/analytics.md` |
@@ -167,6 +178,9 @@ Additional references, read as needed:
   voice direction, and Suno music briefs. Read when the user uses or asks about AI tools.
 - `references/faceless-automation.md` — faceless channels and automated pipelines
   (see Entry points).
+- `references/post-production.md` — executing the edit with free tools: yt-dlp,
+  Whisper, FFmpeg cookbook (all commands tested), clips, captions, reframes,
+  loudness, export, the gotchas, and the companion-skill table (see Entry points).
 - `references/channel-audit.md` — Phase 0 triage for stuck channels (see Entry points).
 - `references/content-critique.md` — rubric for reviewing existing videos/scripts/thumbnails.
 - `references/small-channel-playbook.md` — overrides for creators under ~1k subscribers.

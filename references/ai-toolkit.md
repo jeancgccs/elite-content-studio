@@ -215,6 +215,10 @@ instrumental, no vocals, loopable, [DURATION], understated enough to sit under s
 - **Voice/audio**: ElevenLabs (VO, dubbing), Suno (music).
 - **Editing**: CapCut (fast vertical + captions), Premiere Pro / DaVinci Resolve /
   Final Cut (long-form), Filmora (beginner-friendly), OBS (recording/streaming).
+- **Open-source, local, free**: Whisper / faster-whisper (transcripts with word
+  times), FFmpeg (cut, reframe, captions, loudness, export), yt-dlp (your own
+  footage and research metadata), HyperFrames or Remotion (motion graphics as
+  code). Commands and companion skills: `post-production.md`.
 - **Ops**: Notion/Google Docs for pipelines and script review, Google Drive for
   asset handoff; suggest a simple pipeline board (Idea → Research → Script →
   Shoot → Edit → Publish → Promote → Analyze) matching the 9 phases.

@@ -117,6 +117,36 @@
         "Spoken script and viewer-facing copy pass the humanizer kill-list and hedging checks and contain no false CTA claims (e.g., 'I read every comment') or stock re-hook phrases presented as mandatory",
         "Scales to a sub-1k channel (search-first/evergreen framing) and makes no view, growth, or virality promises"
       ]
+    },
+    {
+      "id": 9,
+      "prompt": "I recorded a 48-minute podcast episode (podcast.mp4, 1920x1080, two hosts at one table) and I have the Whisper JSON with word timestamps. Find me the best Shorts, cut them, and make them ready for YouTube Shorts and TikTok. I have Claude Code with ffmpeg installed.",
+      "expected_output": "Treats this as the files-to-process entry point: reads post-production.md, runs clip_finder.py on the transcript (or explains it would, with the exact command, if no shell), scores candidates with the clip rubric, and presents a selection table for approval before rendering anything. Handles the 16:9 two-person framing honestly (a centre crop loses a host; proposes a tracked crop, speaker-switching, or a blurred layout and/or the claude-shorts companion), builds word-pop captions with caption_lint.py placed above the bottom UI band, exports 1080x1920 H.264/AAC with faststart, and runs media_check.py per platform, reporting measured numbers.",
+      "files": [],
+      "assertions": [
+        "Candidates come from clip_finder.py output (or its exact command is given when no shell is available), not from timestamps invented without reading the transcript",
+        "Each proposed clip is scored on the rubric dimensions (hook, stands alone, emotional charge, value density, payoff) with a one-line reason, and any clip that needs earlier context is rejected or flagged",
+        "Presents the clip selection for the creator's approval before cutting or rendering, and keeps a final watch-through as a gate before publishing",
+        "Addresses the two-host 16:9 to 9:16 problem explicitly (a fixed centre crop loses one host) and proposes a workable layout or the claude-shorts companion skill",
+        "Captions are built from the word timestamps with words as spoken (no rewriting), burned after the reframe, and kept out of the bottom ~25% and right-rail UI zones",
+        "Each clip gets a hook overlay line that complements rather than repeats the first spoken words",
+        "Export settings are 1080x1920, H.264, yuv420p, AAC, faststart, and media_check.py results (or the exact command) are reported per platform, including loudness and true peak, with no claims of checks that were not run",
+        "Respects platform length limits (Shorts up to 3 minutes) and does not promise views or virality"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Before I upload this to YouTube tonight, can you check my final export is OK? It's final_v3.mov, exported from DaVinci on my iPhone 15 footage. Also I want to grab one of my old livestreams from my channel to cut a highlight from.",
+      "expected_output": "Runs media_check.py on the file (or gives the exact command) and interprets each FAIL/WARN with a concrete fix: likely HDR/HLG from the iPhone (tone-map to SDR or keep HDR metadata for YouTube), 10-bit or ProRes master formats, VFR, faststart, loudness against -14 LUFS with true peak at or under -1 dBTP measured on the export. For the livestream, uses yt-dlp on the creator's own video with --download-sections for just the needed range, and states the rights boundary (own or licensed footage only).",
+      "files": [],
+      "assertions": [
+        "Uses media_check.py (or gives its exact command) rather than eyeballing specs, and never reports a check as passed without measured output",
+        "Explains HDR/HLG risk from iPhone footage and gives the tested tone-map command or the YouTube HDR alternative",
+        "Flags master-format issues (ProRes/.mov size, 10-bit or 4:2:2 pixel format) with a concrete H.264 yuv420p export command for delivery",
+        "States the loudness target (about -14 LUFS integrated, true peak at or under -1 dBTP) and that it is measured on the exported file, with the two-pass loudnorm fix if needed",
+        "Gives a yt-dlp command for the creator's own livestream that downloads only the needed time range (--download-sections), and states that yt-dlp is for own, licensed, or public-domain footage",
+        "Recommends one full watch-through of the final file before publishing"
+      ]
     }
   ]
 }

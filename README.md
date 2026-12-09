@@ -45,6 +45,17 @@ full watch-through before anything publishes. Factual scripts come with a
 to verify), and faceless projects get a visual sourcing plan with licensing
 and credits handled.
 
+## Got footage? It can do the edit too
+
+Give it files and a terminal (Claude Code or Claude Desktop with a shell) and
+it executes, not just plans: Whisper transcripts with word timings, Shorts cut
+from your long video and scored for standalone hooks, caption files that pass
+readability checks, vertical reframes, loudness mastered to platform level, and
+a pre-upload check of the final file. Every FFmpeg command in
+`references/post-production.md` has been tested. For heavy rendering jobs it
+points you to the right free companion skill (claude-shorts, ghost-editor,
+HyperFrames, ffmpeg-skill, motion skills) instead of improvising one.
+
 ## Getting the best results
 
 1. **Front-load your context.** The single biggest quality lever. In your first
@@ -126,13 +137,13 @@ delivered a full word-for-word script with marked retention beats and a payoff
 placed at 72–82% of runtime; and the baseline invented plausible-sounding
 benchmark numbers while the skill stayed inside the creator's real data.
 
-That result predates the current version and has not been re-run on v1.6.0 yet;
+That result predates the current version and has not been re-run on v1.7.0 yet;
 updated numbers will replace it here when they exist. The suite lives in `evals/`
-(8 prompts with written assertions) if you want to run it yourself.
+(10 prompts with written assertions) if you want to run it yourself.
 
 ## Limitations
 
-- **Small, self-graded evals.** Eight prompts, single runs, graded by a Claude
+- **Small, self-graded evals.** Ten prompts, single runs, graded by a Claude
   model. Treat the benchmark as directional evidence, not proof.
 - **No large-scale outside validation yet.** If something misses for your niche
   or platform, open an issue with the prompt and what went wrong.
@@ -140,7 +151,9 @@ updated numbers will replace it here when they exist. The suite lives in `evals/
   execute Python (Claude Code, or the Claude app with code execution enabled).
   Without it, the skill counts by hand and says the numbers are approximate.
   `keyword_ideas.py` also needs network access to YouTube's autocomplete, which
-  some sandboxes block.
+  some sandboxes block. `media_check.py` and `drop_finder.py` need FFmpeg
+  installed; `clip_finder.py` and `caption_lint.py` need a transcript with word
+  timestamps (Whisper makes one for free).
 - **It's a strategist, not a crystal ball.** It never predicts views or promises
   growth, by design. Advice is only as specific as the data you share.
 - **Platform rules drift.** Character limits, hashtag rules, and monetization
@@ -164,6 +177,14 @@ updated numbers will replace it here when they exist. The suite lives in `evals/
   - `python3 tools/humanizer_lint.py draft.txt` — AI-tell vocabulary and constructions
   - `python3 tools/keyword_ideas.py "your topic"` — free YouTube autocomplete
     phrases (demand evidence, no volume data)
+  - `python3 tools/clip_finder.py transcript.json --source video.mp4` — Shorts
+    candidates from a long video's Whisper transcript, cut on sentence boundaries
+  - `python3 tools/drop_finder.py mix.mp4 --vertical crop` — Shorts candidates
+    from a DJ mix or instrumental (finds the drops; no speech needed)
+  - `python3 tools/caption_lint.py --from transcript.json --out captions.srt` —
+    caption files from word timestamps, plus a readability check for any SRT/VTT
+  - `python3 tools/media_check.py final.mp4 --platform shorts` — is the export
+    ready to upload? (shape, codec, faststart, length, LUFS, true peak; needs FFmpeg)
 
 **AI-first creators**: if you generate your assets with AI (Higgsfield, Google
 Flow/Veo, Runway, Midjourney, Suno, ElevenLabs…), say so in your first message —
@@ -172,7 +193,20 @@ paste-ready generation prompt for every visual beat, thumbnail prompts per
 concept, music brief, and voiceover direction, all sharing one style anchor so
 the finished video looks like one production instead of stitched clips.
 - `evals/` — the test-prompt suite used to benchmark the skill (eval 8, the
-  faceless/automation case, was added in v1.6.0 and has not been benchmarked yet)
+  faceless/automation case, was added in v1.6.0; evals 9–10, footage-to-Shorts
+  and pre-upload QA, in v1.7.0; none of these three has been benchmarked yet)
+
+## Credits
+
+v1.7.0's post-production layer adapts ideas, measured numbers, and rubrics
+from these open-source projects (all MIT unless noted), rewritten for this
+skill: agricidaniel/claude-shorts (clip scoring rubric, cut-point padding),
+kurbaitaev/ghost-editor and mariagorskikh/talking-head-reel (take selection,
+SFX levels and density), kajisho5/ffmpeg-skill (FFmpeg gotchas),
+iart-ai/motion-skills and Barty-Bart/motion-graphics (motion timing, lower
+thirds, B-roll cutaway rules), plus yt-dlp (Unlicense), openai/whisper, and
+heygen-com/hyperframes (Apache-2.0) as recommended tools. No code was copied;
+the bundled tools are original.
 
 ## License
 
